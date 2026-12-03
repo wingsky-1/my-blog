@@ -1,5 +1,12 @@
 overrides:
   postcss-selector-parser: "^7.1.6"
+  # Security audit (pnpm audit --audit-level high) — patched transitive deps.
+  # Remove an entry once its parent ships a release that resolves the fix itself.
+  cross-spawn: "^7.1.0" # GHSA: command injection on Windows (via eslint)
+  fast-uri: "^3.1.9" # scheme/host confusion (via @astrojs/check > ajv)
+  minimatch: "^11.0.10" # ReDoS / escape() overmatch (via eslint)
+  undici: "^8.14.0" # TLS validation, cache poisoning, DoS (via astro > unifont)
+  yaml: "^2.9.1" # stack overflow on deeply nested YAML (via @astrojs/check)
 
 allowBuilds:
   esbuild: true
